@@ -99,7 +99,7 @@ st.selectbox("Partir de :", choix_sources, key="source", on_change=remplir,
              else f"Exemple : employé n° {s}",
              help="Pré-remplit le formulaire. Vous pouvez ensuite modifier chaque valeur.")
 
-gauche, droite = st.columns([3, 2], gap="large")
+gauche, droite = st.columns([5, 4], gap="large")
 
 with gauche:
     valeurs = {}

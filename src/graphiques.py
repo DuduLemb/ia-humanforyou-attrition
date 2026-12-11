@@ -16,7 +16,7 @@ def jauge(score):
     couleur = next(c for b, _, c, _ in reversed(NIVEAUX) if score >= b)
     fig = go.Figure(go.Indicator(
         mode="gauge+number", value=score,
-        number=dict(valueformat=".2f", font=dict(size=40, color=couleur)),
+        number=dict(valueformat=".2f", font=dict(size=32, color=couleur)),
         gauge=dict(
             axis=dict(range=[0, 1], tickvals=[0, 0.5, 0.7, 1], tickformat=".1f",
                       tickcolor=GREY_LINE, tickfont=dict(color=GREY_TXT)),
@@ -57,12 +57,12 @@ def barres_facteurs(facteurs):
 def matrice_confusion(matrice, titre):
     """Matrice de confusion 2 × 2 avec des libellés en clair."""
     (vn, fp), (fn, vp) = matrice
-    textes = [[f"<b>{vn}</b><br>restés, prédits « reste »", f"<b>{fp}</b><br>fausses alertes"],
-              [f"<b>{fn}</b><br>départs manqués", f"<b>{vp}</b><br>départs repérés"]]
+    textes = [[f"<b>{vn}</b><br>restés<br>bien classés", f"<b>{fp}</b><br>fausses<br>alertes"],
+              [f"<b>{fn}</b><br>départs<br>manqués", f"<b>{vp}</b><br>départs<br>repérés"]]
     fig = go.Figure(go.Heatmap(
         z=[[vn, fp], [fn, vp]], x=["Prédit : reste", "Prédit : part"],
         y=["Réel : reste", "Réel : part"], text=textes, texttemplate="%{text}",
-        textfont=dict(size=15), colorscale=[[0, "#F2F5F8"], [1, "#9FD3CC"]], showscale=False,
+        textfont=dict(size=14), colorscale=[[0, "#F2F5F8"], [1, "#9FD3CC"]], showscale=False,
         hoverinfo="skip", xgap=4, ygap=4,
     ))
     fig = mise_en_forme(fig, hauteur=330)
