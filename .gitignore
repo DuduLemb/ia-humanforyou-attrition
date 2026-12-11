@@ -1,0 +1,24 @@
+# Environnement Python local
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Données complètes : JAMAIS sur GitHub (seul data/exemple.csv est publié)
+data/brut/
+*.zip
+general_data.csv
+manager_survey_data.csv
+employee_survey_data.csv
+in_time.csv
+out_time.csv
+
+# Secrets Streamlit (aucun n'est utilisé, mais on se protège)
+.streamlit/secrets.toml
+
+# Fichiers d'éditeur / système
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

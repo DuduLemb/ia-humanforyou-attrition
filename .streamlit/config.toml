@@ -1,0 +1,28 @@
+# Thème de l'application (charte graphique du projet)
+[theme]
+base = "light"
+primaryColor = "#2A9D8F"             # TEAL : accent, boutons, curseurs
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F5F8" # GREY_BG : fonds, barre latérale
+textColor = "#1F2A37"
+linkColor = "#2A9D8F"
+borderColor = "#BFC9D4"              # GREY_LINE : traits
+font = "Calibri, Carlito, 'Segoe UI', sans-serif"
+headingFont = "Calibri, Carlito, 'Segoe UI', sans-serif"
+baseRadius = "0.6rem"
+showWidgetBorder = true
+# Couleurs « risque » sobres (vert / orange / rouge)
+greenColor = "#4E9A6B"
+orangeColor = "#D9963A"
+redColor = "#C0504D"
+blueColor = "#1F3A5F"
+chartCategoricalColors = ["#1F3A5F", "#2A9D8F", "#D9963A", "#C0504D", "#6B7785"]
+
+[theme.sidebar]
+backgroundColor = "#F2F5F8"
+
+[client]
+toolbarMode = "minimal"   # menu Streamlit réduit au minimum
+
+[browser]
+gatherUsageStats = false

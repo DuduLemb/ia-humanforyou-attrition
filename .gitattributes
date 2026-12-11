@@ -1,0 +1,3 @@
+# Fins de ligne homogènes ; le modèle entraîné est un fichier binaire
+* text=auto
+*.joblib binary
