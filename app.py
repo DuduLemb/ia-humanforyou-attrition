@@ -13,25 +13,28 @@ import sklearn
 import streamlit as st
 
 from src.modele import charger_metriques
-from src.style import appliquer_style, carte, encadre, fmt, pct, pied_de_page
+from src.style import (DOSSIER_ASSETS, appliquer_style, carte, encadre, fmt, logo_html, pct,
+                       pied_de_page)
 
-st.set_page_config(page_title="IA for HumanForYou", page_icon=":material/groups:",
+st.set_page_config(page_title="IA for HumanForYou", page_icon=str(DOSSIER_ASSETS / "cesi_icone.png"),
                    layout="wide", initial_sidebar_state="auto")
 
 
 def accueil():
     m = charger_metriques()
 
-    st.title("Repérer les risques de départ pour agir à temps")
+    # Bandeau jaune CESI : titre, présentation en 3 phrases et logo
     st.markdown(
-        "HumanForYou voit partir environ 15 % de ses employés chaque année, ce qui retarde les "
+        "<div class='hero'><div class='texte'>"
+        "<div class='titre'>Repérer les risques de départ pour agir à temps</div>"
+        "<p>HumanForYou voit partir environ 15 % de ses employés chaque année, ce qui retarde les "
         "projets et mobilise fortement les ressources humaines. "
         "Cette application utilise un modèle d'apprentissage automatique, entraîné sur les données RH "
-        "de 2015, pour calculer un **score de risque de départ** et montrer les facteurs qui pèsent "
-        "le plus. Elle aide la DRH à **prioriser des échanges et des actions collectives** : elle ne "
-        "décide jamais à la place d'un humain.")
+        "de 2015, pour calculer un <b>score de risque de départ</b> et montrer les facteurs qui pèsent "
+        "le plus. Elle aide la DRH à <b>prioriser des échanges et des actions collectives</b> : elle ne "
+        "décide jamais à la place d'un humain.</p></div>"
+        f"{logo_html('cesi_logo_jaune.png')}</div>", unsafe_allow_html=True)
 
-    st.write("")
     c1, c2, c3 = st.columns(3)
     with c1:
         carte(pct(m["donnees"]["taux_depart"]), "des employés sont partis",

@@ -1,3 +1,5 @@
+<img src="assets/cesi_logo_blanc.png" alt="CESI École d'ingénieurs" height="90">
+
 # IA for HumanForYou : anticiper les départs d'employés
 
 Projet I.A. · CESI A3 Informatique · Groupe 3
@@ -44,7 +46,8 @@ train_model.py          # reconstruit le modèle depuis les données brutes (rep
 data/exemple.csv        # 50 employés d'exemple (sans la colonne Attrition)
 tests/                  # tests automatiques (pytest)
 requirements.txt        # versions fixées
-.streamlit/config.toml  # thème (charte graphique)
+.streamlit/config.toml  # thème (charte du projet + couleurs CESI)
+assets/                 # logos CESI
 ```
 
 > Le dossier des pages s'appelle `app_pages/` et non `pages/` : avec `st.navigation`, un dossier
